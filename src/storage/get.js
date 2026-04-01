@@ -12,12 +12,20 @@ const handleGet = async (event) => {
     const document = await getDocument(id, { cleanup });
     return {
       statusCode: 200,
-      body: JSON.stringify(document)
+      body: JSON.stringify(document),
+      headers: { 
+        "Content-Type": "application/json",
+        "Strict-Transport-Security": "max-age=31536000",
+      },
     };
   } catch (e) {
     return {
       statusCode: 400,
-      body: JSON.stringify({ error: e.message })
+      body: JSON.stringify({ error: e.message }),
+      headers: { 
+        "Content-Type": "application/json",
+        "Strict-Transport-Security": "max-age=31536000",
+      },
     };
   }
 };

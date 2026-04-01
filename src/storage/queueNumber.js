@@ -8,12 +8,20 @@ const handleQueueNumber = async () => {
     const { id, key } = await getQueueNumber();
     return {
       statusCode: 200,
-      body: JSON.stringify({ id, key })
+      body: JSON.stringify({ id, key }),
+      headers: { 
+        "Content-Type": "application/json",
+        "Strict-Transport-Security": "max-age=31536000",
+      },
     };
   } catch (e) {
     return {
       statusCode: 400,
-      body: JSON.stringify({ error: e.message })
+      body: JSON.stringify({ error: e.message }),
+      headers: { 
+        "Content-Type": "application/json",
+        "Strict-Transport-Security": "max-age=31536000",
+      },
     };
   }
 };

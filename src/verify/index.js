@@ -19,12 +19,20 @@ const handleVerify = async (event) => {
           issuerIdentity: isValid(fragments, ["ISSUER_IDENTITY"])
         },
         data: fragments
-      })
+      }),
+      headers: { 
+        "Content-Type": "application/json",
+        "Strict-Transport-Security": "max-age=31536000",
+      },
     };
   } catch (e) {
     return {
       statusCode: 400,
-      body: e.message
+      body: e.message,
+      headers: { 
+        "Content-Type": "application/json",
+        "Strict-Transport-Security": "max-age=31536000",
+      },
     };
   }
 };

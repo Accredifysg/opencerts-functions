@@ -9,7 +9,11 @@ const handleCreate = async (event) => {
     const receipt = await uploadDocument(document, ttl);
     return {
       statusCode: 200,
-      body: JSON.stringify(receipt)
+      body: JSON.stringify(receipt),
+      headers: { 
+        "Content-Type": "application/json",
+        "Strict-Transport-Security": "max-age=31536000",
+      },
     };
   } catch (e) {
     // this error message shows up when the uuid already exists in dynamodb and we try to write to it
@@ -23,7 +27,11 @@ const handleCreate = async (event) => {
       statusCode: 400,
       body: JSON.stringify({
         error: e.message
-      })
+      }),
+      headers: { 
+        "Content-Type": "application/json",
+        "Strict-Transport-Security": "max-age=31536000",
+      },
     };
   }
 };
